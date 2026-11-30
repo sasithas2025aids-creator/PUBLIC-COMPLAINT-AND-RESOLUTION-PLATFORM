@@ -22,7 +22,7 @@ function Login() {
       <div className="w-full max-w-sm bg-white p-8 rounded-lg shadow-md">
 
         <h1 className="text-2xl font-bold text-center text-blue-600 mb-2">
-          CivicFix
+          CIVICFIX
         </h1>
 
         <p className="text-center text-gray-500 mb-6">
