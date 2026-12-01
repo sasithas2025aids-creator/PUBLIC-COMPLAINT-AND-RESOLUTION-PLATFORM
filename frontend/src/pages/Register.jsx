@@ -25,8 +25,11 @@ function Register() {
         }
 
     } catch (error) {
-        console.log("Registration Error:", error.response?.data || error.message);
-        alert(error.response?.data?.message || "Registration failed");
+        console.log("Registration Error:", error);
+        console.log("Server Response:", error.response?.data);
+        console.log("Status:", error.response?.status);
+
+        alert(error.response?.data?.message || error.message);
     }
   }
 
@@ -43,9 +46,7 @@ function Register() {
           Create Your Account
         </p>
 
-        <h2 className="text-xl font-semibold mb-5">
-          Register
-        </h2>
+        <h2 className="text-xl font-semibold mb-5"> Register</h2>
 
         <form onSubmit={handleSubmit(onSubmit)}>
 
@@ -68,8 +69,7 @@ function Register() {
             <label className="block mb-2">Password</label>
 
             <input type="password" placeholder="Create password" {...register("password", { required: "Password is required",minLength: {value: 6,message: "Minimum 6 characters required"  }})}
-            className="w-full border p-2 rounded-md"
-            />
+            className="w-full border p-2 rounded-md" />
 
             {errors.password && ( <p className="text-red-500 text-sm"> {errors.password.message} </p> )}
           </div>
@@ -77,15 +77,12 @@ function Register() {
           <div className="mb-5">
             <label className="block mb-2">Confirm Password</label>
 
-            <input type="password" placeholder="Confirm your password"  {...register("confirmPassword", { required: "Please confirm your password",validate: (value, formValues) => value === formValues.password ||"Passwords do not match" })}
-              className="w-full border p-2 rounded-md"
-            />
+            <input type="password" placeholder="Confirm your password"  {...register("confirmPassword", { required: "Please confirm your password",validate: (value, formValues) => value === formValues.password ||"Passwords do not match" })}className="w-full border p-2 rounded-md" />
 
             {errors.confirmPassword && (<p className="text-red-500 text-sm">{errors.confirmPassword.message}</p> )}
           </div>
 
-          <button type="submit"className="w-full bg-red-500 text-white p-2 rounded-md hover:bg-red-600">
-            Register
+          <button type="submit"className="w-full bg-red-500 text-white p-2 rounded-md hover:bg-red-600">  Register
           </button>
 
         </form>
