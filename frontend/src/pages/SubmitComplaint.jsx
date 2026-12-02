@@ -47,34 +47,17 @@ function SubmitComplaint() {
                     <div className="mb-4">
                         <label className="block mb-2">Complaint Title</label>
 
-                        <input
-                            type="text"
-                            placeholder="Enter complaint title"
-                            {...register("title", { required: "Title is required" })}
-                            className="w-full border p-2 rounded-md"
-                        />
+                        <input type="text" placeholder="Enter complaint title"{...register("title", { required: "Title is required" })}className="w-full border p-2 rounded-md" />
 
-                        {errors.title && (
-                            <p className="text-red-500 text-sm">
-                                {errors.title.message}
-                            </p>
-                        )}
+                        {errors.title && ( <p className="text-red-500 text-sm"> {errors.title.message}  </p>)}  
                     </div>
 
                     <div className="mb-4">
                         <label className="block mb-2">Description</label>
 
-                        <input type = "text"
-                            placeholder="Describe your complaint"
-                            {...register("description", { required: "Description is required" })}
-                            className="w-full border p-2 rounded-md"
-                        />
+                        <input type = "text" placeholder="Describe your complaint"{...register("description", { required: "Description is required" })}  className="w-full border p-2 rounded-md" />
 
-                        {errors.description && (
-                            <p className="text-red-500 text-sm">
-                                {errors.description.message}
-                            </p>
-                        )}
+                        {errors.description && ( <p className="text-red-500 text-sm"> {errors.description.message} </p> )}
                     </div>
 
                     <div className="mb-4">

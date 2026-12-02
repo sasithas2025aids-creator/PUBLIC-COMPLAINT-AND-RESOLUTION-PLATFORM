@@ -111,11 +111,6 @@ function AdminDashboard() {
                     </tbody>
 
                 </table>
-
-                <h3 className="font-bold mt-4">
-                    Total Complaints: {complaints.length}
-                </h3>
-
             </div>
         </div>
     );

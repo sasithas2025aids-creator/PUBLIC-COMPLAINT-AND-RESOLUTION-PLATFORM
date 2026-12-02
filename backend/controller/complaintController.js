@@ -28,7 +28,7 @@ const submitComplaint = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: "Error storing complaint",
+            message: "Error storing complaints",
             data: error.message
         });
     }
@@ -83,8 +83,4 @@ const getAllComplaints = async (req, res) => {
 };
 
 
-module.exports = {
-    submitComplaint,
-    getMyComplaints,
-    getAllComplaints
-};
+module.exports = {submitComplaint,getMyComplaints,getAllComplaints};
