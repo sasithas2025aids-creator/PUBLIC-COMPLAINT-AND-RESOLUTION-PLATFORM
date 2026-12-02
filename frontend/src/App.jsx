@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import SubmitComplaint from "./pages/SubmitComplaint";
 import MyComplaints from "./pages/MyComplaints";
 import AdminDashboard from "./pages/AdminDashboard";
+import UserDetails from "./pages/UserDetails";
 
 function App() {
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/my-complaints" element={<MyComplaints />} />
 
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/userdetails" element={<UserDetails />} />
 
       </Routes>
 

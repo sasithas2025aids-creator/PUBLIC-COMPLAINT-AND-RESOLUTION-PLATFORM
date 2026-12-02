@@ -11,15 +11,14 @@ function SubmitComplaint() {
     } = useForm();
 
     const onSubmit = async (data) => {
+        const userEmail = localStorage.getItem("email");
 
         try {
 
-            const email = localStorage.getItem("email");
-
             const response = await API.post("/api/complaint/submit", {
-                ...data,
-                email
-            });
+            ...data,
+            email: userEmail
+        });
 
             if (response.data.success === true) {
                 alert("Complaint submitted successfully!");
@@ -28,7 +27,7 @@ function SubmitComplaint() {
             }
 
         } catch (error) {
-            console.log("Complaint Error:", error.response?.data || error.message);
+            console.log("Complaint Error:", error.response.data);
             alert("Complaint submission failed");
         }
     };
@@ -57,7 +56,7 @@ function SubmitComplaint() {
 
                         <input type = "text" placeholder="Describe your complaint"{...register("description", { required: "Description is required" })}  className="w-full border p-2 rounded-md" />
 
-                        {errors.description && ( <p className="text-red-500 text-sm"> {errors.description.message} </p> )}
+                        {errors.description && ( <p className="text-red-500 text-sm"> {errors.description.message} </p>)} 
                     </div>
 
                     <div className="mb-4">
@@ -74,10 +73,7 @@ function SubmitComplaint() {
                             <option value="Garbage">Garbage</option>
                         </select>
 
-                        {errors.category && (
-                            <p className="text-red-500 text-sm">
-                                {errors.category.message}
-                            </p>
+                        {errors.category && ( <p className="text-red-500 text-sm"> {errors.category.message} </p>
                         )}
                     </div>
 

@@ -13,9 +13,7 @@ function Dashboard() {
     <div>
       <h1>Dashboard</h1>
 
-      <button onClick={checkpoint}>
-        Check API
-      </button>
+      <button onClick={checkpoint}> Check API  </button>
     </div>
   );
 }

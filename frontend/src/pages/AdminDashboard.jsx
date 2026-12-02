@@ -1,6 +1,7 @@
 
 import React from "react";
 import API from "../components/api";
+import UserDetails from "./UserDetails";
 
 function AdminDashboard() {
 
@@ -28,6 +29,12 @@ function AdminDashboard() {
                 Admin Dashboard
             </h1>
 
+            {/* USER DETAILS */}
+            <div className="bg-white p-5 rounded-lg shadow-md mb-6">
+                <UserDetails />
+            </div>
+
+            {/* GET ALL COMPLAINTS */}
             <div className="text-center mb-5">
                 <button
                     onClick={getComplaints}
@@ -37,6 +44,7 @@ function AdminDashboard() {
                 </button>
             </div>
 
+            {/* COMPLAINTS TABLE */}
             <div className="bg-white p-5 rounded-lg shadow-md overflow-x-auto">
 
                 <table className="w-full border-collapse border">
@@ -80,12 +88,17 @@ function AdminDashboard() {
                                     <select
                                         value={complaint.status}
                                         onChange={(e) => {
-
-                                            const updatedComplaints = complaints.map((item) =>
-                                                item._id === complaint._id
-                                                    ? { ...item, status: e.target.value }
-                                                    : item
-                                            );
+                                            const updatedComplaints =
+                                                complaints.map((item) => {
+                                                    if (item._id === complaint._id) {
+                                                        return {
+                                                            ...item,
+                                                            status: e.target.value
+                                                        };
+                                                    } else {
+                                                        return item;
+                                                    }
+                                                });
 
                                             setComplaints(updatedComplaints);
                                         }}
@@ -112,6 +125,7 @@ function AdminDashboard() {
 
                 </table>
             </div>
+
         </div>
     );
 }

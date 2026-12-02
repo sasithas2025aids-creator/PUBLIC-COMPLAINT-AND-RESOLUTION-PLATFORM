@@ -25,11 +25,8 @@ function Register() {
         }
 
     } catch (error) {
-        console.log("Registration Error:", error);
-        console.log("Server Response:", error.response?.data);
-        console.log("Status:", error.response?.status);
-
-        alert(error.response?.data?.message || error.message);
+        console.log("Registration Error:", error.response.data);
+       
     }
   }
 

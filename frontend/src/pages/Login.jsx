@@ -3,7 +3,6 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 
-
 function Login() {
   const navigate = useNavigate();
 
@@ -23,6 +22,7 @@ function Login() {
       });
 
       if (response.data.success === true) {
+        localStorage.setItem("token", response.data.token);
         alert("Login successful!");
         navigate("/dashboard");
       } else {
@@ -30,8 +30,8 @@ function Login() {
       }
 
     } catch (error) {
-      console.log("Login Error:", error.response?.data || error.message);
-        alert(error.response?.data?.message || "Login failed");
+      console.log("Login Error:", error.response.data);
+      alert("Login failed. Please try again.");
     }
   }
 
