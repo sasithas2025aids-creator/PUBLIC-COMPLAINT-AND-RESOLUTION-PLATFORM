@@ -12,6 +12,7 @@ connectDB();
 
 const userRoutes = require("./routes/userRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
+const errorMiddleware = require("./middleware/errorMiddleware");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use(express.json());
 
 app.use("/api/user", userRoutes);
 app.use("/api/complaint", complaintRoutes);
+app.use(errorMiddleware);
 
 app.get("/api/get", (req, res) => {
     res.json({

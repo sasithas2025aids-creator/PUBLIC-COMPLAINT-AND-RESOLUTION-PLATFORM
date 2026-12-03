@@ -27,6 +27,7 @@ function App() {
         <Route path="/my-complaints" element={<MyComplaints />} />
 
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
+
         <Route path="/userdetails" element={<UserDetails />} />
 
       </Routes>

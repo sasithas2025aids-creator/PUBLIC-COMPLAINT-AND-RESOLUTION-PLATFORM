@@ -44,7 +44,7 @@ const registerUser = async (req, res) => {
 
 // LOGIN FUNCTION
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
@@ -70,7 +70,7 @@ const loginUser = async (req, res) => {
         const token = jwt.sign (
             {
                 id: user._id,
-                role:"user"
+                role: user.role
             },
             process.env.JWT_SECRET,
             {
@@ -86,13 +86,7 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Login Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Login error",
-            data: error.message
-        });
+        next(error);
     }
 };
 const getusers = async (req, res) => {
@@ -112,6 +106,33 @@ const getusers = async (req, res) => {
         });
     }
 };
+// GET LOGGED-IN USER PROFILE
+
+const getMyDetails = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Profile fetched successfully",
+            data: user
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Error fetching profile",
+            data: error.message
+        });
+    }
+};
 
 
-module.exports = { registerUser, loginUser , getusers}; 
+module.exports = { registerUser, loginUser , getusers, getMyDetails}; 

@@ -82,5 +82,4 @@ const getAllComplaints = async (req, res) => {
     }
 };
 
-
 module.exports = {submitComplaint,getMyComplaints,getAllComplaints};
